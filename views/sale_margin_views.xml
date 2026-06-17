@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu racine du laboratoire d'analyse E5.
+         Les actions et vues (pivot/graph/list) sont ajoutées à partir du Ch.5. -->
+    <menuitem id="menu_analytics_lab_root"
+              name="Analyse OdooSkills"
+              sequence="90"/>
+</odoo>
