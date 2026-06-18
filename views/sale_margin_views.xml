@@ -147,4 +147,74 @@
               parent="menu_analytics_lab_root"
               action="action_sale_margin_report"
               sequence="20"/>
+
+    <!-- ============================================================== -->
+    <!-- Ch.7 — UNION & modèles composites : sale.flow.report            -->
+    <!-- Vue _auto=False assemblant devis + commandes par UNION ALL,     -->
+    <!-- discriminés par flow_type, id fabriqué par ROW_NUMBER().        -->
+    <!-- ============================================================== -->
+
+    <!-- Vue list : chaque document du flux, type en première colonne. -->
+    <record id="view_sale_flow_report_list" model="ir.ui.view">
+        <field name="name">sale.flow.report.list.oski</field>
+        <field name="model">sale.flow.report</field>
+        <field name="arch" type="xml">
+            <list string="Flux devis / commandes" create="0" edit="0" delete="0">
+                <field name="flow_type"/>
+                <field name="order_id"/>
+                <field name="partner_id" optional="show"/>
+                <field name="user_id" optional="show"/>
+                <field name="date_order"/>
+                <field name="amount_total" sum="Total TTC"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vue graph : volume par flux, lecture visuelle de la bascule devis→commande. -->
+    <record id="view_sale_flow_report_graph" model="ir.ui.view">
+        <field name="name">sale.flow.report.graph.oski</field>
+        <field name="model">sale.flow.report</field>
+        <field name="arch" type="xml">
+            <graph string="Flux devis / commandes" type="bar" sample="1">
+                <field name="flow_type"/>
+                <field name="amount_total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Vue search : filtrer / regrouper par flux. -->
+    <record id="view_sale_flow_report_search" model="ir.ui.view">
+        <field name="name">sale.flow.report.search.oski</field>
+        <field name="model">sale.flow.report</field>
+        <field name="arch" type="xml">
+            <search string="Flux">
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <filter name="only_quotations" string="Devis"
+                        domain="[('flow_type', '=', 'quotation')]"/>
+                <filter name="only_orders" string="Commandes"
+                        domain="[('flow_type', '=', 'order')]"/>
+                <separator/>
+                <filter name="group_flow" string="Flux"
+                        context="{'group_by': 'flow_type'}"/>
+                <filter name="group_user" string="Commercial"
+                        context="{'group_by': 'user_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action : list par défaut, graph en repli (jamais 'tree' en v19). -->
+    <record id="action_sale_flow_report" model="ir.actions.act_window">
+        <field name="name">Flux devis / commandes</field>
+        <field name="res_model">sale.flow.report</field>
+        <field name="view_mode">list,graph</field>
+        <field name="search_view_id" ref="view_sale_flow_report_search"/>
+        <field name="context">{'search_default_group_flow': 1}</field>
+    </record>
+
+    <menuitem id="menu_sale_flow_report"
+              name="Flux devis / commandes"
+              parent="menu_analytics_lab_root"
+              action="action_sale_flow_report"
+              sequence="30"/>
 </odoo>
