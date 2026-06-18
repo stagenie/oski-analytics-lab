@@ -1,8 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!-- Menu racine du laboratoire d'analyse E5.
-         Les actions et vues (pivot/graph/list) sont ajoutées à partir du Ch.5. -->
+         Les vues analyse (pivot/graph/search) sur sale.order arrivent au Ch.3 ;
+         les modèles SQL maison (sale.margin.report…) à partir du Ch.5. -->
     <menuitem id="menu_analytics_lab_root"
               name="Analyse OdooSkills"
               sequence="90"/>
+
+    <!-- ============================================================== -->
+    <!-- Ch.3 — Vues analyse sur mesure (sans nouveau modèle)            -->
+    <!-- Pivot + graph + search posés directement sur sale.order.       -->
+    <!-- ============================================================== -->
+
+    <!-- Vue pivot : dimensions en lignes/colonnes, mesures agrégées. -->
+    <record id="view_sale_order_pivot_analysis" model="ir.ui.view">
+        <field name="name">sale.order.pivot.analysis.oski</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <pivot string="Analyse des ventes" sample="1">
+                <field name="user_id" type="row"/>
+                <field name="date_order" interval="month" type="col"/>
+                <field name="amount_total" type="measure"/>
+                <field name="amount_untaxed" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Vue graph : même jeu de données, lecture visuelle (barres). -->
+    <record id="view_sale_order_graph_analysis" model="ir.ui.view">
+        <field name="name">sale.order.graph.analysis.oski</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <graph string="Analyse des ventes" type="bar" sample="1">
+                <field name="user_id"/>
+                <field name="amount_total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Vue search : filtres et regroupements proposés à l'utilisateur. -->
+    <record id="view_sale_order_search_analysis" model="ir.ui.view">
+        <field name="name">sale.order.search.analysis.oski</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <search string="Analyse des ventes">
+                <field name="user_id"/>
+                <field name="partner_id"/>
+                <filter name="confirmees" string="Confirmées"
+                        domain="[('state', '=', 'sale')]"/>
+                <separator/>
+                <filter name="group_user" string="Commercial"
+                        context="{'group_by': 'user_id'}"/>
+                <filter name="group_month" string="Mois de commande"
+                        context="{'group_by': 'date_order:month'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action : ouvre l'analyse en pivot par défaut, graph et list en repli.
+         view_mode liste 'list' (jamais 'tree' en v19). -->
+    <record id="action_sale_pivot" model="ir.actions.act_window">
+        <field name="name">Analyse des ventes</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="view_sale_order_search_analysis"/>
+        <field name="domain">[('state', '=', 'sale')]</field>
+        <field name="context">{'search_default_group_user': 1}</field>
+    </record>
+
+    <menuitem id="menu_sale_analysis"
+              name="Ventes — pivot &amp; graph"
+              parent="menu_analytics_lab_root"
+              action="action_sale_pivot"
+              sequence="10"/>
 </odoo>

@@ -1,6 +1,6 @@
 {
     'name': 'OSki Analytics Lab',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.2.0',
     'category': 'Productivity/Reporting',
     'summary': "Module compagnon de l'ebook E5 — états & analyse Odoo 19",
     'description': """
