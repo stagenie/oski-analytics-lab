@@ -1,6 +1,6 @@
 {
     'name': 'OSki Analytics Lab',
-    'version': '19.0.1.10.0',
+    'version': '19.0.1.11.0',
     'category': 'Productivity/Reporting',
     'summary': "Module compagnon de l'ebook E5 — états & analyse Odoo 19",
     'description': """
@@ -12,11 +12,12 @@ report QWeb, jusqu'au tableau de bord (capstone).
     'author': 'OdooSkills',
     'website': 'https://odooskills.com',
     'license': 'LGPL-3',
-    'depends': ['sale'],
+    'depends': ['sale', 'board'],
     'data': [
         'security/ir.model.access.csv',
         'security/report_rules.xml',
         'views/sale_margin_views.xml',
+        'views/analytics_dashboard.xml',
         'report/sale_margin_report_qweb.xml',
         'data/cron_refresh.xml',
     ],
