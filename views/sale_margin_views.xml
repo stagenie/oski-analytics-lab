@@ -159,7 +159,8 @@
               name="Marge par ligne"
               parent="menu_analytics_lab_root"
               action="action_sale_margin_report"
-              sequence="20"/>
+              sequence="20"
+              groups="sales_team.group_sale_salesman"/>
 
     <!-- ============================================================== -->
     <!-- Ch.7 — UNION & modèles composites : sale.flow.report            -->
