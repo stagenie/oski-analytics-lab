@@ -73,4 +73,51 @@
               parent="menu_analytics_lab_root"
               action="action_sale_pivot"
               sequence="10"/>
+
+    <!-- ============================================================== -->
+    <!-- Ch.5 — Premier modèle SQL maison : sale.margin.report           -->
+    <!-- Vue _auto=False (init() + CREATE VIEW), marge par ligne.        -->
+    <!-- Lecture seule : create/edit/delete désactivés côté vue.         -->
+    <!-- ============================================================== -->
+
+    <!-- Vue list : marge ligne à ligne, totaux en pied de colonne. -->
+    <record id="view_sale_margin_report_list" model="ir.ui.view">
+        <field name="name">sale.margin.report.list.oski</field>
+        <field name="model">sale.margin.report</field>
+        <field name="arch" type="xml">
+            <list string="Marge par ligne" create="0" edit="0" delete="0">
+                <field name="order_id"/>
+                <field name="product_id"/>
+                <field name="price_subtotal" sum="Total HT"/>
+                <field name="cost_total" sum="Coût total"/>
+                <field name="margin" sum="Marge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vue pivot : marge agrégée par article. -->
+    <record id="view_sale_margin_report_pivot" model="ir.ui.view">
+        <field name="name">sale.margin.report.pivot.oski</field>
+        <field name="model">sale.margin.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Marge par article" sample="1">
+                <field name="product_id" type="row"/>
+                <field name="margin" type="measure"/>
+                <field name="price_subtotal" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Action : list par défaut, pivot en repli (jamais 'tree' en v19). -->
+    <record id="action_sale_margin_report" model="ir.actions.act_window">
+        <field name="name">Marge par ligne</field>
+        <field name="res_model">sale.margin.report</field>
+        <field name="view_mode">list,pivot</field>
+    </record>
+
+    <menuitem id="menu_sale_margin_report"
+              name="Marge par ligne"
+              parent="menu_analytics_lab_root"
+              action="action_sale_margin_report"
+              sequence="20"/>
 </odoo>
