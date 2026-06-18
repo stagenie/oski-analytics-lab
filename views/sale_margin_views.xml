@@ -94,6 +94,9 @@
                 <field name="price_subtotal" sum="Total HT"/>
                 <field name="cost_total" sum="Coût total"/>
                 <field name="margin" sum="Marge"/>
+                <!-- Ch.8 — mesure dérivée non stockée : lisible par ligne, mais
+                     PAS de pied de colonne (un taux ne s'additionne pas). -->
+                <field name="margin_rate" optional="show"/>
             </list>
         </field>
     </record>
@@ -124,12 +127,22 @@
                 <field name="user_id"/>
                 <field name="categ_id"/>
                 <separator/>
+                <!-- Ch.8 — pilotage par l'utilisateur, sans toucher au SQL.
+                     Filtre période natif (date=) : génère le sélecteur
+                     « ce mois / mois dernier / personnalisé… » par défaut au mois. -->
+                <filter name="filter_periode" date="date_order" default_period="month"/>
+                <!-- Filtre société : bornée aux sociétés actives du commutateur. -->
+                <filter name="ma_societe" string="Sociétés actives"
+                        domain="[('company_id', 'in', allowed_company_ids)]"/>
+                <separator/>
                 <filter name="group_categ" string="Catégorie"
                         context="{'group_by': 'categ_id'}"/>
                 <filter name="group_user" string="Commercial"
                         context="{'group_by': 'user_id'}"/>
                 <filter name="group_partner" string="Client"
                         context="{'group_by': 'partner_id'}"/>
+                <filter name="group_company" string="Société"
+                        context="{'group_by': 'company_id'}"/>
             </search>
         </field>
     </record>

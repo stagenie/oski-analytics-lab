@@ -1,4 +1,4 @@
-from odoo import fields, models, tools
+from odoo import api, fields, models, tools
 
 
 class SaleMarginReport(models.Model):
@@ -25,6 +25,25 @@ class SaleMarginReport(models.Model):
     user_id = fields.Many2one('res.users', string="Commercial", readonly=True)
     categ_id = fields.Many2one('product.category', string="Catégorie", readonly=True)
     currency_id = fields.Many2one('res.currency', string="Devise", readonly=True)
+    # Ch.8 — axes de pilotage : exposés pour que l'utilisateur filtre la période
+    # (via un filtre `date=` natif) et la société, SANS toucher au SQL.
+    date_order = fields.Datetime(string="Date commande", readonly=True)
+    company_id = fields.Many2one('res.company', string="Société", readonly=True)
+    # Ch.8 — mesure DÉRIVÉE calculée en Python, NON stockée (aucune colonne dans
+    # la vue SQL) : le taux de marge est un ratio, agréger sa moyenne n'aurait pas
+    # de sens (la somme des taux ≠ taux du total). Contraste avec `margin`, qui
+    # est une colonne SQL agrégeable comme mesure de pivot.
+    margin_rate = fields.Float(
+        string="Taux de marge (%)", compute='_compute_margin_rate', readonly=True)
+
+    @api.depends('margin', 'price_subtotal')
+    def _compute_margin_rate(self):
+        for line in self:
+            # Garde anti-division par zéro : pas de total HT → taux nul.
+            line.margin_rate = (
+                100.0 * line.margin / line.price_subtotal
+                if line.price_subtotal else 0.0
+            )
 
     def init(self):
         # Recréée à chaque mise à jour du module (-u) : la vue suit le code.
@@ -50,6 +69,8 @@ class SaleMarginReport(models.Model):
                     s.user_id        AS user_id,
                     t.categ_id       AS categ_id,
                     s.currency_id    AS currency_id,
+                    s.date_order     AS date_order,
+                    s.company_id     AS company_id,
                     l.price_subtotal AS price_subtotal,
                     l.product_uom_qty
                         * COALESCE((pp.standard_price ->> s.company_id::text)::numeric, 0.0)
