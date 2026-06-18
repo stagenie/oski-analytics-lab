@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action report : binding_model_id + binding_type='report' = bouton Imprimer. -->
+    <record id="action_report_margin" model="ir.actions.report">
+        <field name="name">Top 10 — Marge</field>
+        <field name="model">sale.margin.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">oski_analytics_lab.top10_marge</field>
+        <field name="report_file">oski_analytics_lab.top10_marge</field>
+        <field name="binding_model_id" ref="model_sale_margin_report"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+
+    <!-- Template QWeb — id doit coïncider avec la partie après le point de report_name. -->
+    <!-- Trois noms coïncidents : id="top10_marge" / report_name="oski_analytics_lab.top10_marge"
+         / _name du report model="report.oski_analytics_lab.top10_marge". -->
+    <template id="top10_marge">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2>Top 10 clients par marge</h2>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Client</th>
+                                <th class="text-end">CA HT</th>
+                                <th class="text-end">Marge</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="lignes" t-as="ligne">
+                                <td>
+                                    <t t-out="ligne.partner_id.display_name"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-out="ligne.price_subtotal"
+                                       t-options="{'widget': 'monetary', 'display_currency': ligne.currency_id}"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-out="ligne.margin"
+                                       t-options="{'widget': 'monetary', 'display_currency': ligne.currency_id}"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -8,3 +8,4 @@ from . import test_flow_model
 from . import test_params
 from . import test_perf
 from . import test_expose
+from . import test_qweb_report
