@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Tâche planifiée — rafraîchissement quotidien de la vue matérialisée.
+
+        Rappels v19 :
+        - numbercall est supprimé (ne pas l'ajouter).
+        - model_id ref = "model_" + _name avec les "." remplacés par "_".
+        - code = "model.refresh()" (PAS "self.refresh()").
+    -->
+    <record id="cron_refresh_margin_mv" model="ir.cron">
+        <field name="name">OSki Analytics: rafraîchir la vue matérialisée des marges</field>
+        <field name="model_id" ref="model_sale_margin_mv"/>
+        <field name="state">code</field>
+        <field name="code">model.refresh()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

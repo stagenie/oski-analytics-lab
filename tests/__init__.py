@@ -6,3 +6,4 @@ from . import test_margin_model
 from . import test_margin_dimensions
 from . import test_flow_model
 from . import test_params
+from . import test_perf
