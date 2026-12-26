@@ -1,4 +1,5 @@
 from odoo import fields, models, tools
+from odoo.tools import SQL
 
 
 class SaleMarginMv(models.Model):
@@ -33,8 +34,8 @@ class SaleMarginMv(models.Model):
         # La matview agrège sale_margin_report (Ch.5/6/8) : on capitalise
         # sur le travail déjà fait (jointures, calcul de marge) sans le
         # dupliquer ici.
-        self.env.cr.execute(f"""
-            CREATE MATERIALIZED VIEW {self._table} AS (
+        self.env.cr.execute(SQL("""
+            CREATE MATERIALIZED VIEW %s AS (
                 SELECT ROW_NUMBER() OVER (ORDER BY SUM(margin) DESC) AS id,
                        partner_id,
                        SUM(price_subtotal) AS ca_total,
@@ -43,13 +44,14 @@ class SaleMarginMv(models.Model):
                 FROM sale_margin_report
                 GROUP BY partner_id
             )
-        """)
+        """, SQL.identifier(self._table)))
         # Index UNIQUE sur id : requis par REFRESH CONCURRENTLY (PostgreSQL
         # l'exige pour pouvoir construire la nouvelle version sans verrou
         # exclusif, en lisant l'ancienne en parallèle).
-        self.env.cr.execute(f"""
-            CREATE UNIQUE INDEX {self._table}_id_uniq ON {self._table} (id)
-        """)
+        self.env.cr.execute(SQL(
+            "CREATE UNIQUE INDEX %s ON %s (id)",
+            SQL.identifier(f"{self._table}_id_uniq"), SQL.identifier(self._table),
+        ))
 
     def refresh(self):
         """Rafraîchit la vue matérialisée sans verrou exclusif.
@@ -59,6 +61,6 @@ class SaleMarginMv(models.Model):
         Appelé par le cron quotidien.
         """
         self.env.cr.execute(
-            f"REFRESH MATERIALIZED VIEW CONCURRENTLY {self._table}"
+            SQL("REFRESH MATERIALIZED VIEW CONCURRENTLY %s", SQL.identifier(self._table))
         )
         return True

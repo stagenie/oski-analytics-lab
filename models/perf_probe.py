@@ -1,4 +1,5 @@
 from odoo import models
+from odoo.tools import SQL
 
 
 class AnalyticsLabPerf(models.AbstractModel):
@@ -38,7 +39,7 @@ class AnalyticsLabPerf(models.AbstractModel):
         les injections SQL.
         Retour : list[dict] -> [{'partner_id': int, 'total': float, 'rang': int}, ...]
         """
-        self.env.cr.execute("""
+        self.env.cr.execute(SQL("""
             SELECT partner_id,
                    SUM(amount_total) AS total,
                    RANK() OVER (ORDER BY SUM(amount_total) DESC) AS rang
@@ -47,7 +48,7 @@ class AnalyticsLabPerf(models.AbstractModel):
             GROUP BY partner_id
             ORDER BY total DESC
             LIMIT %s
-        """, ('sale', limit))
+        """, 'sale', limit))
         return self.env.cr.dictfetchall()
 
     def explain_top_clients_raw(self, limit=5):
@@ -57,7 +58,7 @@ class AnalyticsLabPerf(models.AbstractModel):
         l'affiche : nœuds d'exécution (WindowAgg, Aggregate, Seq Scan…),
         coût estimé et temps réel mesurés sur les données courantes.
         """
-        self.env.cr.execute("""
+        self.env.cr.execute(SQL("""
             EXPLAIN ANALYZE
             SELECT partner_id,
                    SUM(amount_total) AS total,
@@ -67,5 +68,5 @@ class AnalyticsLabPerf(models.AbstractModel):
             GROUP BY partner_id
             ORDER BY total DESC
             LIMIT %s
-        """, ('sale', limit))
+        """, 'sale', limit))
         return "\n".join(row[0] for row in self.env.cr.fetchall())
