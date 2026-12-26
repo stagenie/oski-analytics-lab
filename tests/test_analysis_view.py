@@ -9,7 +9,7 @@ class TestAnalysisView(TransactionCase):
         # L'action d'analyse existe et cible le modèle métier sale.order.
         act = self.env.ref('oski_analytics_lab.action_sale_pivot')
         self.assertEqual(act.res_model, 'sale.order')
-        # view_mode propose pivot ET graph (analyse multi-axes), jamais 'tree' (v19).
+        # view_mode propose pivot ET graph (analyse multi-axes), jamais 'tree'.
         self.assertIn('pivot', act.view_mode)
         self.assertIn('graph', act.view_mode)
         self.assertNotIn('tree', act.view_mode)

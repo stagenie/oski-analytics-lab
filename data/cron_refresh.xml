@@ -3,7 +3,7 @@
     <!--
         Tâche planifiée — rafraîchissement quotidien de la vue matérialisée.
 
-        Rappels v19 :
+        Rappels (Odoo 19 et 20) :
         - numbercall est supprimé (ne pas l'ajouter).
         - model_id ref = "model_" + _name avec les "." remplacés par "_".
         - code = "model.refresh()" (PAS "self.refresh()").

@@ -58,7 +58,7 @@
     </record>
 
     <!-- Action : ouvre l'analyse en pivot par défaut, graph et list en repli.
-         view_mode liste 'list' (jamais 'tree' en v19). -->
+         view_mode liste 'list' (jamais 'tree'). -->
     <record id="action_sale_pivot" model="ir.actions.act_window">
         <field name="name">Analyse des ventes</field>
         <field name="res_model">sale.order</field>
@@ -147,7 +147,7 @@
         </field>
     </record>
 
-    <!-- Action : list par défaut, pivot en repli (jamais 'tree' en v19). -->
+    <!-- Action : list par défaut, pivot en repli (jamais 'tree'). -->
     <record id="action_sale_margin_report" model="ir.actions.act_window">
         <field name="name">Marge par ligne</field>
         <field name="res_model">sale.margin.report</field>
@@ -217,7 +217,7 @@
         </field>
     </record>
 
-    <!-- Action : list par défaut, graph en repli (jamais 'tree' en v19). -->
+    <!-- Action : list par défaut, graph en repli (jamais 'tree'). -->
     <record id="action_sale_flow_report" model="ir.actions.act_window">
         <field name="name">Flux devis / commandes</field>
         <field name="res_model">sale.flow.report</field>

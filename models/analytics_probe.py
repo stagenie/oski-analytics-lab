@@ -32,7 +32,7 @@ class AnalyticsLabProbe(models.AbstractModel):
 
         groupby    : 'date_order:quarter' regroupe par tranche de 3 mois.
         aggregates : somme de amount_total par trimestre.
-        Retour : list[tuple] -> [(libelle_trimestre, float_ca), ...].
+        Retour : list[tuple] -> [(date_debut_trimestre, float_ca), ...] (datetime du 1er jour du trimestre).
         """
         return self.env['sale.order']._read_group(
             domain=[('state', '=', 'sale')],
