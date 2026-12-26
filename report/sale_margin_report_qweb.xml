@@ -6,7 +6,6 @@
         <field name="model">sale.margin.report</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">oski_analytics_lab.top10_marge</field>
-        <field name="report_file">oski_analytics_lab.top10_marge</field>
         <field name="binding_model_id" ref="model_sale_margin_report"/>
         <field name="binding_type">report</field>
         <field name="paperformat_id" ref="base.paperformat_euro"/>

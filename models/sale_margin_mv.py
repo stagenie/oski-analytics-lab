@@ -5,7 +5,7 @@ class SaleMarginMv(models.Model):
     """Top clients par marge — vue matérialisée PostgreSQL (ebook E5 Ch.9).
 
     Troisième forme de _auto=False après la vue ordinaire (sale.margin.report,
-    Ch.5/6/8) et la vue non créée (_table_query, sale.report, Ch.4) :
+    Ch.5/6/8) et la vue non créée (_table_sql en 20 / _table_query en 19, sale.report, Ch.4) :
     une MATERIALIZED VIEW pré-agrège les données à la création et les met
     en cache sur disque. Avantage : lecture instantanée sans recalcul.
     Inconvénient : données potentiellement périmées entre deux REFRESH.

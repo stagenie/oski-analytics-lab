@@ -18,16 +18,17 @@ class TestNativeReportAnatomy(TransactionCase):
         # _table : nom de la relation PostgreSQL attendue (point -> underscore).
         self.assertEqual(self.report._table, 'sale_report')
 
-    def test_table_query_lives_in_python(self):
-        # En v19 le natif déclare _table_query : la requête vit dans le code Python,
-        # assemblée par _query() à partir des hooks _select/_from/_where/_group_by.
-        query = self.report._table_query
-        self.assertTrue(query)
-        self.assertIn('GROUP BY', query)
-        self.assertIn('FROM', query)
+    def test_table_sql_lives_in_python(self):
+        # Odoo 20 : la requête vit dans la propriété _table_sql (objet SQL), construite
+        # par l'ORM (_search sur sale.order.line) ; _table_query n'existe plus.
+        # (Odoo 19 : chaîne _table_query assemblée par _query().)
+        self.assertFalse(hasattr(self.report, '_table_query'))
+        code = self.env.cr.mogrify(self.report._table_sql).decode()
+        self.assertIn('GROUP BY', code)
+        self.assertIn('FROM', code)
 
     def test_no_persistent_postgres_object(self):
-        # CŒUR DU CHAPITRE : un modèle _table_query n'a AUCUN objet PostgreSQL.
+        # CŒUR DU CHAPITRE : un modèle _table_sql (sans init) n'a AUCUN objet PostgreSQL.
         # La requête est injectée comme sous-requête à chaque lecture (inlining).
         # table_kind renvoie None car ni table, ni vue, ni vue matérialisée n'existe.
         kind = sql.table_kind(self.env.cr, 'sale_report')
@@ -35,7 +36,9 @@ class TestNativeReportAnatomy(TransactionCase):
 
     def test_query_hooks_are_overridable(self):
         # Les quatre hooks surchargeables qui composent la requête.
-        for hook in ('_select_sale', '_from_sale', '_where_sale', '_group_by_sale', '_query'):
+        # Odoo 20 : crochets _order_line_domain / _select_dict / _groupby_list
+        # (Odoo 19 : _select_sale, _from_sale, _where_sale, _group_by_sale, _query).
+        for hook in ('_order_line_domain', '_select_dict', '_groupby_list'):
             self.assertTrue(hasattr(self.report, hook), hook)
 
     def test_model_is_queryable_without_db_object(self):

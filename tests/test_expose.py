@@ -24,5 +24,7 @@ class TestExpose(TransactionCase):
 
     def test_rule_is_global(self):
         rule = self.env.ref('oski_analytics_lab.sale_margin_report_comp_rule')
-        self.assertTrue(rule['global'])   # 'global' = mot réservé Python → accès par clé
-        self.assertTrue(rule.perm_read)
+        # Odoo 20 : ir.access sans groupe = restriction (s'applique à tous, ET).
+        self.assertEqual(rule._name, 'ir.access')
+        self.assertFalse(rule.group_id)
+        self.assertEqual(rule.operation, 'r')

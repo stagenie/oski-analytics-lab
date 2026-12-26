@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_sale_margin_report_user,sale.margin.report lecture seule,sale.margin.report,base.group_user,r,
+sale_margin_report_comp_rule,Marge par ligne multi-société,sale.margin.report,,r,"[('company_id', 'in', company_ids)]"
+access_sale_flow_report_user,sale.flow.report lecture seule,sale.flow.report,base.group_user,r,
+access_sale_margin_mv_user,sale.margin.mv lecture seule,sale.margin.mv,base.group_user,r,

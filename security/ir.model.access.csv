@@ -1,4 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_sale_margin_report_user,sale.margin.report lecture seule,model_sale_margin_report,base.group_user,1,0,0,0
-access_sale_flow_report_user,sale.flow.report lecture seule,model_sale_flow_report,base.group_user,1,0,0,0
-access_sale_margin_mv_user,sale.margin.mv lecture seule,model_sale_margin_mv,base.group_user,1,0,0,0
