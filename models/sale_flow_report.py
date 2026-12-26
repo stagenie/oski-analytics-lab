@@ -1,4 +1,5 @@
 from odoo import fields, models, tools
+from odoo.tools import SQL
 
 
 class SaleFlowReport(models.Model):
@@ -42,8 +43,8 @@ class SaleFlowReport(models.Model):
         # tant que les données ne changent pas (rejoué à l'identique au -u).
         # Colonnes alignées en type ET en ordre entre les deux branches : c'est
         # la contrainte du UNION (sinon erreur PostgreSQL).
-        self.env.cr.execute(f"""
-            CREATE OR REPLACE VIEW {self._table} AS (
+        self.env.cr.execute(SQL("""
+            CREATE OR REPLACE VIEW %s AS (
                 SELECT
                     ROW_NUMBER() OVER (ORDER BY flow_type, order_id) AS id,
                     flux.*
@@ -73,4 +74,4 @@ class SaleFlowReport(models.Model):
                     WHERE s.state = 'sale'
                 ) flux
             )
-        """)
+        """, SQL.identifier(self._table)))

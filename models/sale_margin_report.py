@@ -1,4 +1,5 @@
 from odoo import api, fields, models, tools
+from odoo.tools import SQL
 
 
 class SaleMarginReport(models.Model):
@@ -59,8 +60,8 @@ class SaleMarginReport(models.Model):
         #  - LEFT JOIN sur product_template : ramène la catégorie comme LIBELLÉ ;
         #    LEFT préserve la ligne même si l'étiquette manque (catégorie nulle),
         #    là où un INNER la ferait disparaître silencieusement de l'état.
-        self.env.cr.execute(f"""
-            CREATE OR REPLACE VIEW {self._table} AS (
+        self.env.cr.execute(SQL("""
+            CREATE OR REPLACE VIEW %s AS (
                 SELECT
                     l.id             AS id,
                     l.order_id       AS order_id,
@@ -86,4 +87,4 @@ class SaleMarginReport(models.Model):
                 WHERE l.display_type IS NULL
                   AND l.product_id IS NOT NULL
             )
-        """)
+        """, SQL.identifier(self._table)))
