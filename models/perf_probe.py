@@ -35,8 +35,9 @@ class AnalyticsLabPerf(models.AbstractModel):
 
         RANK() OVER exprime en SQL ce que l'ORM ne sait pas générer : un rang
         de fenêtrage calculé en une seule passe, sans sous-requête imbriquée.
-        Paramètres transmis en tuple (jamais f-string) pour prévenir
-        les injections SQL.
+        Valeurs passées en paramètres de SQL() (jamais de f-string) pour prévenir
+        les injections. Le SQL direct ignore les droits ir.access : le filtre
+        company_id = ANY(env.companies) est écrit à la main.
         Retour : list[dict] -> [{'partner_id': int, 'total': float, 'rang': int}, ...]
         """
         self.env.cr.execute(SQL("""
@@ -45,10 +46,11 @@ class AnalyticsLabPerf(models.AbstractModel):
                    RANK() OVER (ORDER BY SUM(amount_total) DESC) AS rang
             FROM sale_order
             WHERE state = %s
+              AND company_id = ANY(%s)
             GROUP BY partner_id
             ORDER BY total DESC
             LIMIT %s
-        """, 'sale', limit))
+        """, 'sale', self.env.companies.ids, limit))
         return self.env.cr.dictfetchall()
 
     def explain_top_clients_raw(self, limit=5):
@@ -65,8 +67,9 @@ class AnalyticsLabPerf(models.AbstractModel):
                    RANK() OVER (ORDER BY SUM(amount_total) DESC) AS rang
             FROM sale_order
             WHERE state = %s
+              AND company_id = ANY(%s)
             GROUP BY partner_id
             ORDER BY total DESC
             LIMIT %s
-        """, 'sale', limit))
+        """, 'sale', self.env.companies.ids, limit))
         return "\n".join(row[0] for row in self.env.cr.fetchall())
