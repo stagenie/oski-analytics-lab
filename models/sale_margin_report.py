@@ -51,7 +51,7 @@ class SaleMarginReport(models.Model):
         tools.drop_view_if_exists(self.env.cr, self._table)
         # id = l.id : une colonne identifiant UNIQUE et STABLE est obligatoire,
         # l'ORM s'en sert comme clé primaire de chaque enregistrement lu.
-        # Coût unitaire : standard_price est, en v19, un champ dépendant de la
+        # Coût unitaire : standard_price est, en 19 comme en 20, un champ dépendant de la
         # société stocké en jsonb ({"<company_id>": valeur}) sur product_product
         # — extrait ici via l'opérateur ->> en clé de la société de la commande.
         # Jointures :
