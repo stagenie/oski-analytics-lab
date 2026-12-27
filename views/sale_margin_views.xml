@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Menu racine du laboratoire d'analyse E5.
+    <!-- Menu racine du laboratoire d'analyse.
          Les vues analyse (pivot/graph/search) sur sale.order arrivent au Ch.3 ;
          les modèles SQL maison (sale.margin.report…) à partir du Ch.5. -->
     <menuitem id="menu_analytics_lab_root"

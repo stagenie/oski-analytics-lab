@@ -46,7 +46,7 @@
         <field name="context">{'disable_toolbar': True}</field>
     </record>
 
-    <!-- Menu sous le menu racine du module (cohérence ebook).
+    <!-- Menu sous le menu racine du module (cohérence avec le livre).
          sequence=5 : position avant les autres menus (Ventes=10, Marge=20, Flux=30). -->
     <menuitem id="menu_analytics_cockpit"
               name="Cockpit"

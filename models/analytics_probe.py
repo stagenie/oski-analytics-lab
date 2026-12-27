@@ -2,14 +2,14 @@ from odoo import api, models
 
 
 class AnalyticsLabProbe(models.AbstractModel):
-    """Sonde d'agrégation du module compagnon E5.
+    """Sonde d'agrégation du module compagnon.
 
     Présente dès la genèse (Ch.0) pour le smoke test ; les méthodes
     d'agrégation réelles (_read_group) sont remplies au Ch.2.
     """
 
     _name = 'analytics.lab.probe'
-    _description = "Sonde d'agrégation (ebook E5)"
+    _description = "Sonde d'agrégation"
 
     @api.model
     def ca_par_commercial(self):

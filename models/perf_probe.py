@@ -3,7 +3,7 @@ from odoo.tools import SQL
 
 
 class AnalyticsLabPerf(models.AbstractModel):
-    """Sonde de performance ORM vs SQL direct (ebook E5 Ch.9).
+    """Sonde de performance ORM vs SQL direct (chapitre 9).
 
     AbstractModel : aucune table PostgreSQL, aucune ACL nécessaire.
     Les méthodes illustrent trois niveaux d'accès aux données :
@@ -14,7 +14,7 @@ class AnalyticsLabPerf(models.AbstractModel):
     """
 
     _name = 'analytics.lab.perf'
-    _description = "Sonde de performance ORM vs SQL direct (ebook E5 Ch.9)"
+    _description = "Sonde de performance ORM vs SQL direct (chapitre 9)"
 
     def top_clients_orm(self, limit=5):
         """Top clients par CA confirmé — ORM pur.

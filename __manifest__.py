@@ -2,9 +2,9 @@
     'name': 'OSki Analytics Lab',
     'version': '19.0.1.11.0',
     'category': 'Productivity/Reporting',
-    'summary': "Module compagnon de l'ebook E5 — états & analyse Odoo 19",
+    'summary': "Module compagnon du livre « Construire ses états d'analyse Odoo 20 » (branche Odoo 19)",
     'description': """
-Module fil rouge de l'ebook OdooSkills E5 « Construire ses états d'analyse Odoo 19 ».
+Module fil rouge du livre OdooSkills « Construire ses états d'analyse Odoo 19 ».
 Construit incrémentalement chapitre par chapitre : agrégation ORM (_read_group),
 vues analyse, modèles SQL _auto=False, SQL direct, sécurité multi-société,
 report QWeb, jusqu'au tableau de bord (capstone).
