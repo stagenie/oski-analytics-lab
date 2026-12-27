@@ -3,7 +3,7 @@ from odoo.tools import SQL
 
 
 class SaleMarginMv(models.Model):
-    """Top clients par marge — vue matérialisée PostgreSQL (ebook E5 Ch.9).
+    """Top clients par marge — vue matérialisée PostgreSQL (chapitre 9).
 
     Troisième forme de _auto=False après la vue ordinaire (sale.margin.report,
     Ch.5/6/8) et la vue non créée (_table_sql en 20 / _table_query en 19, sale.report, Ch.4) :
@@ -17,7 +17,7 @@ class SaleMarginMv(models.Model):
     """
 
     _name = 'sale.margin.mv'
-    _description = "Top clients par marge (vue matérialisée, ebook E5 Ch.9)"
+    _description = "Top clients par marge (vue matérialisée, chapitre 9)"
     _auto = False
     _order = 'marge_total desc'
 

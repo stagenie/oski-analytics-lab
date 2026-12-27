@@ -5,7 +5,7 @@ from odoo.tools import SQL
 class SaleMarginReport(models.Model):
     """État SQL — marge par ligne de vente.
 
-    Premier modèle maison `_auto=False` de l'ebook. Contrairement au natif
+    Premier modèle maison `_auto=False` du livre. Contrairement au natif
     `sale.report` (propriété `_table_sql` en 20, `_table_query` en 19 ; aucun objet PostgreSQL, Ch.04),
     ce modèle surcharge `init()` pour créer une VRAIE vue persistante, donc
     inspectable en `psql`. La marge = total HT − coût, calculée ligne à ligne :
